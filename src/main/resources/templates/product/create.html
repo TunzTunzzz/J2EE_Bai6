@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{_layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Create product</title>
+</head>
+
+<body>
+    <div layout:fragment="content" class="container body-content">
+        <div class="row justify-content-center">
+            <div class="col-12 col-xl-8">
+                <div class="mb-4">
+                    <a th:href="@{/products}" class="text-decoration-none text-muted mb-2 d-inline-block">
+                        <i class="bi bi-arrow-left"></i> Back to Products
+                    </a>
+                    <h2 class="page-title fs-2">Create New Product</h2>
+                    <p class="page-subtitle">Fill in the product details to add it to your inventory.</p>
+                </div>
+
+                <div class="custom-card">
+                    <form th:action="@{/products/create}" th:object="${product}" method="post"
+                        class="form needs-validation" enctype="multipart/form-data">
+
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-4 mb-md-0">
+                                <label for="name" class="form-label">Product Name <span
+                                        class="text-danger">*</span></label>
+                                <input class="form-control" type="text" th:field="*{name}" id="name"
+                                    placeholder="e.g. Premium Leather Bag">
+                                <div class="text-danger mt-2 small fw-semibold" th:if="${#fields.hasErrors('name')}"
+                                    th:errors="*{name}"></div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="price" class="form-label">Price ($) <span
+                                        class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0 text-muted"><i
+                                            class="bi bi-currency-dollar"></i></span>
+                                    <input class="form-control border-start-0 ps-0" type="number" step="0.01"
+                                        th:field="*{price}" id="price" placeholder="0.00">
+                                </div>
+                                <div class="text-danger mt-2 small fw-semibold" th:if="${#fields.hasErrors('price')}"
+                                    th:errors="*{price}"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="category" class="form-label">Category</label>
+                            <select th:field="*{category.id}" class="form-select form-control" id="category">
+                                <option value="0" disabled selected>Select a category</option>
+                                <option th:each="category : ${categories}" th:value="${category.id}"
+                                    th:text="${category.name}"></option>
+                            </select>
+                            <div class="text-danger mt-2 small fw-semibold" th:if="${#fields.hasErrors('category')}"
+                                th:errors="*{category}"></div>
+                        </div>
+
+                        <div class="mb-5">
+                            <label for="image" class="form-label">Product Image</label>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="flex-grow-1">
+                                    <input class="form-control" type="file" id="image" name="imageProduct"
+                                        accept="image/png,image/jpeg,image/webp">
+                                </div>
+                                <div class="bg-light rounded p-2 text-center text-muted border"
+                                    style="width: 80px; height: 80px; display: flex; align-items:center; justify-content:center;">
+                                    <i class="bi bi-image fs-3"></i>
+                                </div>
+                            </div>
+                            <div class="form-text text-muted mt-2"><i class="bi bi-info-circle"></i> Recommended size:
+                                800x800px. Upload PNG or JPG.</div>
+                            <div class="text-danger mt-2 small fw-semibold" th:if="${#fields.hasErrors('image')}"
+                                th:errors="*{image}"></div>
+                        </div>
+
+                        <hr class="mb-4 border-light">
+
+                        <div class="d-flex justify-content-end gap-3">
+                            <a th:href="@{/products}" class="btn btn-custom-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-custom-primary">
+                                <i class="bi bi-check-circle fs-5"></i> Save Product
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
